@@ -16,12 +16,12 @@ class ClienteValidate extends AbstractValidate
 {
     /**
      * @param array $arrParams
-     * @throws BusinessException
+     * @param null $strIdCliente
      */
-    public function validar(array $arrParams = array()): void
+    public function validar(array $arrParams = array(), $strIdCliente = null): void
     {
         $this->validarNome($arrParams);
-        $this->validarCpf($arrParams, 'tb_cliente');
+        $this->validarCpf($arrParams, 'tb_cliente', $strIdCliente);
         $this->validarDataNascimento($arrParams);
         $this->validarFoto($arrParams);
     }

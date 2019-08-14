@@ -70,7 +70,7 @@ class ClienteService
      */
     public function alterar($id, array $arrParams = array())
     {
-        $this->clienteValidate->validar($arrParams);
+        $this->clienteValidate->validar($arrParams, $id);
         $objCliente = $this->recuperar($id);
         $this->popular($objCliente, $arrParams);
         $objCliente->save();
@@ -98,7 +98,7 @@ class ClienteService
         $this->clienteValidate->validarUuid($id);
         $objCliente = $this->clienteRepository->find($id);
         if (!$objCliente) {
-            throw new BusinessException(BusinessException::INVALID_ID, 'Endereço', 404);
+            throw new BusinessException(BusinessException::INVALID_ID, 'Cliente', 404);
         }
         return $objCliente;
     }
