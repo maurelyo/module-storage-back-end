@@ -111,9 +111,9 @@ class ClienteService
     private function popular(ClienteEntity $objCliente, array $arrParams)
     {
         $objCliente->no_cliente     = $arrParams['no_cliente'];
-        $objCliente->co_cpf         = $arrParams['co_cpf'] ?? null;
+        $objCliente->co_cpf = isset($arrParams['co_cpf']) ? $arrParams['co_cpf'] : null;
         $objCliente->dt_nascimento  = isset($arrParams['dt_nascimento']) ? U::convertDate($arrParams['dt_nascimento']) : null;
-        $objCliente->tx_foto        = $arrParams['tx_foto'] ?? null;
+        $objCliente->tx_foto = isset($arrParams['tx_foto']) ? $arrParams['tx_foto'] : null;
         $objCliente->dt_alteracao   = new DateTime;
         $objCliente->id_usuario     = Auth::user()->getAuthIdentifier();
     }
