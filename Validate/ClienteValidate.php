@@ -21,6 +21,7 @@ class ClienteValidate extends AbstractValidate
     public function validar(array $arrParams = array(), $strIdCliente = null): void
     {
         $this->validarNome($arrParams);
+        $this->validarCpfUnico($arrParams, 'tb_cliente', $strIdCliente);
         $this->validarCpf($arrParams, 'tb_cliente', $strIdCliente);
         $this->validarDataNascimento($arrParams);
         $this->validarFoto($arrParams);
