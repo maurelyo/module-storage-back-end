@@ -1,7 +1,7 @@
 <?php
 
 
-namespace App\Modules\Cliente\Validate;
+namespace App\Modules\Atlas\Validate;
 
 
 use App\Core\Exceptions\BusinessException;
@@ -9,20 +9,20 @@ use App\Core\Validate\AbstractValidate;
 use Illuminate\Support\Facades\Validator;
 
 /**
- * Class ClienteValidate
- * @package App\Modules\Cliente\Validate
+ * Class AtlasValidate
+ * @package App\Modules\Atlas\Validate
  */
-class ClienteValidate extends AbstractValidate
+class AtlasValidate extends AbstractValidate
 {
     /**
      * @param array $arrParams
-     * @param null $strIdCliente
+     * @param null $strIdAtlas
      */
-    public function validar(array $arrParams = array(), $strIdCliente = null): void
+    public function validar(array $arrParams = array(), $strIdAtlas = null): void
     {
         $this->validarNome($arrParams);
-        $this->validarCpfUnico($arrParams, 'tb_cliente', $strIdCliente);
-        $this->validarCpf($arrParams, 'tb_cliente', $strIdCliente);
+        $this->validarCpfUnico($arrParams, 'tb_atlas', $strIdAtlas);
+        $this->validarCpf($arrParams, 'tb_atlas', $strIdAtlas);
         $this->validarDataNascimento($arrParams);
         $this->validarFoto($arrParams);
     }
@@ -34,7 +34,7 @@ class ClienteValidate extends AbstractValidate
     private function validarNome($arrParams): void
     {
         if (Validator::make($arrParams,
-            ['no_cliente' => 'required|string|max:200'])->fails()
+            ['no_atlas' => 'required|string|max:200'])->fails()
         ) {
             throw new BusinessException(BusinessException::INVALID_PARAM, 'Nome');
         }

@@ -1,79 +1,83 @@
 <?php
 
-namespace App\Modules\Cliente\Http\Controllers;
+namespace App\Modules\Atlas\Http\Controllers;
 
 use App\Core\Http\Controllers\Controller;
-use App\Modules\Cliente\Http\Resources\ClienteResource;
-use App\Modules\Cliente\Http\Resources\ClienteResourceCollection;
-use App\Modules\Cliente\Http\Services\ClienteService;
+use App\Modules\Atlas\Http\Resources\AtlasResource;
+use App\Modules\Atlas\Http\Resources\AtlasResourceCollection;
+use App\Modules\Atlas\Http\Services\AnexoService;
 use Exception;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class IndexController extends Controller
 {
     /**
-     * @var ClienteService
+     * @var AnexoService
      */
-    private $clienteService;
+    private $anexoService;
 
     /**
-     * ClienteController constructor.
-     * @param ClienteService $clienteService
+     * IndexController constructor.
+     * @param AnexoService $anexoService
      */
-    public function __construct(ClienteService $clienteService)
+    public function __construct(AnexoService $anexoService)
     {
-        $this->clienteService = $clienteService;
+        $this->anexoService = $anexoService;
     }
 
     /**
-     * Lista Clientes
-     * @return ClienteResourceCollection
+     * Lista Atlass
+     * @return AtlasResourceCollection
      */
     public function index()
     {
-        return new ClienteResourceCollection($this->clienteService->listar()->get());
+//        return new AtlasResourceCollection($this->atlasService->listar()->get());
     }
 
     /**
      * @param Request $request
-     * @return ClienteResource
+     * @return AtlasResource
      * @throws Exception
      */
     public function store(Request $request)
     {
-        return new ClienteResource($this->clienteService->cadastrar($request->all()));
+        $path = Storage::putFile('avatars', $request->file('anexo'));
+        var_dump($path);
+        die;
+//        return new AtlasResource($this->anexoService->cadastrar($request->all()));
     }
 
     /**
      * @param $id
      * @param Request $request
-     * @return ClienteResource
+     * @return AtlasResource
      * @throws Exception
      */
     public function update($id, Request $request)
     {
-        return new ClienteResource($this->clienteService->alterar($id, $request->all()));
+//        return new AtlasResource($this->atlasService->alterar($id, $request->all()));
     }
 
     /**
      * Remove the specified resource from storage.
      *
      * @param $id
-     * @return ClienteResource
+     * @return AtlasResource
      * @throws Exception
      */
     public function destroy($id)
     {
-        return new ClienteResource($this->clienteService->excluir($id));
+//        return new AtlasResource($this->atlasService->excluir($id));
     }
 
     /**
      * @param $id
-     * @return ClienteResource
+     * @return AtlasResource
      * @throws Exception
      */
     public function show($id)
     {
-        return new ClienteResource($this->clienteService->recuperar($id));
+//        return new AtlasResource($this->atlasService->recuperar($id));
     }
 }
