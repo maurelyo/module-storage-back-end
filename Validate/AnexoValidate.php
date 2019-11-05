@@ -9,22 +9,16 @@ use App\Core\Validate\AbstractValidate;
 use Illuminate\Support\Facades\Validator;
 
 /**
- * Class AtlasValidate
+ * Class AnexoValidate
  * @package App\Modules\Atlas\Validate
  */
-class AtlasValidate extends AbstractValidate
+class AnexoValidate extends AbstractValidate
 {
     /**
      * @param array $arrParams
-     * @param null $strIdAtlas
      */
-    public function validar(array $arrParams = array(), $strIdAtlas = null): void
+    public function validar(array $arrParams = array()): void
     {
-        $this->validarNome($arrParams);
-        $this->validarCpfUnico($arrParams, 'tb_atlas', $strIdAtlas);
-        $this->validarCpf($arrParams, 'tb_atlas', $strIdAtlas);
-        $this->validarDataNascimento($arrParams);
-        $this->validarFoto($arrParams);
     }
 
     /**

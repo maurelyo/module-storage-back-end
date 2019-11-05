@@ -3,12 +3,11 @@
 namespace App\Modules\Atlas\Http\Controllers;
 
 use App\Core\Http\Controllers\Controller;
-use App\Modules\Atlas\Http\Resources\AtlasResource;
-use App\Modules\Atlas\Http\Resources\AtlasResourceCollection;
+use App\Modules\Atlas\Http\Resources\AnexoResource;
+use App\Modules\Atlas\Http\Resources\AnexoResourceCollection;
 use App\Modules\Atlas\Http\Services\AnexoService;
 use Exception;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 
 class IndexController extends Controller
 {
@@ -28,56 +27,53 @@ class IndexController extends Controller
 
     /**
      * Lista Atlass
-     * @return AtlasResourceCollection
+     * @return AnexoResourceCollection
      */
     public function index()
     {
-//        return new AtlasResourceCollection($this->atlasService->listar()->get());
+//        return new AnexoResourceCollection($this->atlasService->listar()->get());
     }
 
     /**
      * @param Request $request
-     * @return AtlasResource
+     * @return AnexoResource
      * @throws Exception
      */
     public function store(Request $request)
     {
-        $path = Storage::putFile('avatars', $request->file('anexo'));
-        var_dump($path);
-        die;
-//        return new AtlasResource($this->anexoService->cadastrar($request->all()));
+        return new AnexoResource($this->anexoService->cadastrar($request->all()));
     }
 
     /**
      * @param $id
      * @param Request $request
-     * @return AtlasResource
+     * @return AnexoResource
      * @throws Exception
      */
     public function update($id, Request $request)
     {
-//        return new AtlasResource($this->atlasService->alterar($id, $request->all()));
+//        return new AnexoResource($this->atlasService->alterar($id, $request->all()));
     }
 
     /**
      * Remove the specified resource from storage.
      *
      * @param $id
-     * @return AtlasResource
+     * @return AnexoResource
      * @throws Exception
      */
     public function destroy($id)
     {
-//        return new AtlasResource($this->atlasService->excluir($id));
+//        return new AnexoResource($this->atlasService->excluir($id));
     }
 
     /**
      * @param $id
-     * @return AtlasResource
+     * @return AnexoResource
      * @throws Exception
      */
     public function show($id)
     {
-//        return new AtlasResource($this->atlasService->recuperar($id));
+//        return new AnexoResource($this->atlasService->recuperar($id));
     }
 }
