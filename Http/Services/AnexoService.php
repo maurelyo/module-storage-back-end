@@ -3,8 +3,10 @@
 namespace App\Modules\Atlas\Http\Services;
 
 use App\Modules\Atlas\Domain\AnexoEntity;
+use App\Modules\Atlas\Domain\ConfigRepository;
 use App\Modules\Atlas\Validate\AnexoValidate;
 use DateTime;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 
 /**
@@ -19,26 +21,31 @@ class AnexoService
     private $anexoValidate;
 
     /**
+     * @var ConfigRepository
+     */
+    private $configRepository;
+
+    /**
      * AtlasService constructor.
      * @param AnexoValidate $anexoValidate
+     * @param ConfigRepository $configRepository
      */
     public function __construct(
-        AnexoValidate $anexoValidate
+        AnexoValidate $anexoValidate,
+        ConfigRepository $configRepository
     )
     {
         $this->anexoValidate = $anexoValidate;
+        $this->configRepository = $configRepository;
     }
 
     /**
      * @param array $arrParams
      * @return AnexoEntity
-     * @throws Exception
+     * @throws \Exception
      */
     public function cadastrar(array $arrParams = array())
     {
-        $path = Storage::putFile('avatars', $arrParams['anexo']);
-        var_dump($path);
-        die;
         $this->anexoValidate->validar($arrParams);
         $objAnexo = new AnexoEntity();
         $this->popular($objAnexo, $arrParams);
@@ -49,13 +56,20 @@ class AnexoService
     /**
      * @param AnexoEntity $objAnexo
      * @param array $arrParams
-     * @throws Exception
+     * @throws \Exception
      */
     private function popular(AnexoEntity $objAnexo, array $arrParams)
     {
-        $objAnexo->no_anexo = $arrParams['no_anexo'];
-        $objAnexo->co_cpf = isset($arrParams['co_cpf']) ? $arrParams['co_cpf'] : null;
-        $objAnexo->tx_foto = isset($arrParams['tx_foto']) ? $arrParams['tx_foto'] : null;
+        $objConfig = $this->configRepository->findBy(['ds_recurso' => $arrParams['ds_recurso']])->first();
+        $strPathFile = $objConfig->in_publico ? 'public/' : '';
+        $strPathFile .= $objConfig->id_config;
+        $strFullPathFile = Storage::putFile($strPathFile, $arrParams['anexo']);
+        $objAnexo->id_config = $objConfig->id_config;
+        $objAnexo->id_referencia = $arrParams['id_referencia'];
+        $objAnexo->no_anexo = $arrParams['anexo']->getClientOriginalName();
+        $objAnexo->no_hash = $strFullPathFile;
+        $objAnexo->tp_anexo = Storage::mimeType($strFullPathFile);
+        $objAnexo->nu_tamanho = Storage::size($strFullPathFile);
         $objAnexo->dt_alteracao = new DateTime;
         $objAnexo->id_usuario = Auth::user()->getAuthIdentifier();
     }

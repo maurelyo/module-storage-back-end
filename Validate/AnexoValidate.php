@@ -19,18 +19,21 @@ class AnexoValidate extends AbstractValidate
      */
     public function validar(array $arrParams = array()): void
     {
+        $this->validarAnexo($arrParams);
+        $this->validarConfig($arrParams);
+        $this->validarReferencia($arrParams);
     }
 
     /**
      * @param $arrParams
      * @throws BusinessException
      */
-    private function validarNome($arrParams): void
+    private function validarAnexo($arrParams): void
     {
         if (Validator::make($arrParams,
-            ['no_atlas' => 'required|string|max:200'])->fails()
+            ['anexo' => 'file'])->fails()
         ) {
-            throw new BusinessException(BusinessException::INVALID_PARAM, 'Nome');
+            throw new BusinessException(BusinessException::INVALID_PARAM, 'Anexo');
         }
     }
 
@@ -38,12 +41,26 @@ class AnexoValidate extends AbstractValidate
      * @param $arrParams
      * @throws BusinessException
      */
-    private function validarFoto($arrParams): void
+    private function validarConfig($arrParams): void
     {
         if (Validator::make($arrParams,
-            ['tx_foto' => 'nullable|string'])->fails()
+            ['ds_recurso' => 'required|string|max:200|exists:tb_config,ds_recurso'])->fails()
         ) {
-            throw new BusinessException(BusinessException::INVALID_PARAM, 'Foto');
+            throw new BusinessException(BusinessException::INVALID_PARAM, 'Recurso');
+        }
+    }
+
+
+    /**
+     * @param $arrParams
+     * @throws BusinessException
+     */
+    private function validarReferencia($arrParams): void
+    {
+        if (Validator::make($arrParams,
+            ['id_referencia' => 'required|uuid'])->fails()
+        ) {
+            throw new BusinessException(BusinessException::INVALID_PARAM, 'Referência');
         }
     }
 }
