@@ -20,6 +20,7 @@ class AnexoResource extends JsonResource
             'id_referencia' => $this->id_referencia,
             'no_anexo' => $this->no_anexo,
             'no_hash' => $this->no_hash,
+            'no_url' => $this->no_url,
             'tp_anexo' => $this->tp_anexo,
             'nu_tamanho' => $this->nu_tamanho,
             'dt_alteracao' => $this->dt_alteracao,

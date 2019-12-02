@@ -47,8 +47,6 @@ class IndexController extends Controller
     /**
      * @param $id
      * @param Request $request
-     * @return AnexoResource
-     * @throws Exception
      */
     public function update($id, Request $request)
     {
@@ -64,7 +62,7 @@ class IndexController extends Controller
      */
     public function destroy($id)
     {
-//        return new AnexoResource($this->atlasService->excluir($id));
+        return response()->json(['data' => $this->anexoService->excluir($id)]);
     }
 
     /**

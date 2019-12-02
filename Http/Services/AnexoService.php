@@ -2,10 +2,13 @@
 
 namespace App\Modules\Atlas\Http\Services;
 
+use App\Core\Exceptions\BusinessException;
 use App\Modules\Atlas\Domain\AnexoEntity;
+use App\Modules\Atlas\Domain\AnexoRepository;
 use App\Modules\Atlas\Domain\ConfigRepository;
 use App\Modules\Atlas\Validate\AnexoValidate;
 use DateTime;
+use Exception;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 
@@ -26,17 +29,25 @@ class AnexoService
     private $configRepository;
 
     /**
+     * @var AnexoRepository
+     */
+    private $anexoRepository;
+
+    /**
      * AtlasService constructor.
      * @param AnexoValidate $anexoValidate
      * @param ConfigRepository $configRepository
+     * @param AnexoRepository $anexoRepository
      */
     public function __construct(
         AnexoValidate $anexoValidate,
-        ConfigRepository $configRepository
+        ConfigRepository $configRepository,
+        AnexoRepository $anexoRepository
     )
     {
         $this->anexoValidate = $anexoValidate;
         $this->configRepository = $configRepository;
+        $this->anexoRepository = $anexoRepository;
     }
 
     /**
@@ -68,9 +79,37 @@ class AnexoService
         $objAnexo->id_referencia = $arrParams['id_referencia'];
         $objAnexo->no_anexo = $arrParams['anexo']->getClientOriginalName();
         $objAnexo->no_hash = $strFullPathFile;
+        $objAnexo->no_url = asset(Storage::url($strFullPathFile));
         $objAnexo->tp_anexo = Storage::mimeType($strFullPathFile);
         $objAnexo->nu_tamanho = Storage::size($strFullPathFile);
         $objAnexo->dt_alteracao = new DateTime;
         $objAnexo->id_usuario = Auth::user()->getAuthIdentifier();
+    }
+
+    /**
+     * @param $id
+     * @return mixed
+     * @throws Exception
+     */
+    public function excluir($id)
+    {
+        $objAnexo = $this->recuperar($id);
+        $this->anexoRepository->delete($id);
+        Storage::delete($objAnexo->no_hash);
+        return $objAnexo instanceof AnexoEntity;
+    }
+
+    /**
+     * @param $id
+     * @return AnexoEntity
+     */
+    public function recuperar($id): AnexoEntity
+    {
+        $this->anexoValidate->validarUuid($id);
+        $objAnexo = $this->anexoRepository->find($id);
+        if (!$objAnexo) {
+            throw new BusinessException(BusinessException::INVALID_ID, 'Anexo', 404);
+        }
+        return $objAnexo;
     }
 }
