@@ -2,6 +2,7 @@
 
 namespace App\Modules\Atlas\Http\Services;
 
+use App\Core\Console\Commands\ImportCSV;
 use App\Core\Exceptions\BusinessException;
 use App\Modules\Atlas\Domain\AnexoEntity;
 use App\Modules\Atlas\Domain\AnexoRepository;
@@ -9,6 +10,7 @@ use App\Modules\Atlas\Domain\ConfigRepository;
 use App\Modules\Atlas\Validate\AnexoValidate;
 use DateTime;
 use Exception;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 
@@ -61,6 +63,8 @@ class AnexoService
         $objAnexo = new AnexoEntity();
         $this->popular($objAnexo, $arrParams);
         $objAnexo->save();
+
+        $this->commandImport($objAnexo);
         return $objAnexo;
     }
 
@@ -113,5 +117,18 @@ class AnexoService
             throw new BusinessException(BusinessException::INVALID_ID, 'Anexo', 404);
         }
         return $objAnexo;
+    }
+
+    /**
+     * Realiza a carga
+     * @param AnexoEntity $objAnexo
+     */
+    private function commandImport(AnexoEntity $objAnexo): void
+    {
+        if ($objAnexo->id_config === ImportCSV::ID_CONFIG_PATH) {
+            Artisan::call('import:csv', [
+                'file_name' => $objAnexo->no_hash
+            ]);
+        }
     }
 }
