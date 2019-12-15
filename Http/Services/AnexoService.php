@@ -8,9 +8,9 @@ use App\Modules\Atlas\Domain\AnexoEntity;
 use App\Modules\Atlas\Domain\AnexoRepository;
 use App\Modules\Atlas\Domain\ConfigRepository;
 use App\Modules\Atlas\Validate\AnexoValidate;
+use App\Modules\Importacao\Jobs\ProcessarImportacao;
 use DateTime;
 use Exception;
-use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 
@@ -64,7 +64,7 @@ class AnexoService
         $this->popular($objAnexo, $arrParams);
         $objAnexo->save();
 
-        $this->commandImport($objAnexo);
+        $this->dispatchJobImportacao($objAnexo);
         return $objAnexo;
     }
 
@@ -123,12 +123,10 @@ class AnexoService
      * Realiza a carga
      * @param AnexoEntity $objAnexo
      */
-    private function commandImport(AnexoEntity $objAnexo): void
+    private function dispatchJobImportacao(AnexoEntity $objAnexo): void
     {
         if ($objAnexo->id_config === ImportCSV::ID_CONFIG_PATH) {
-            Artisan::call('import:csv', [
-                'file_name' => $objAnexo->no_hash
-            ]);
+            ProcessarImportacao::dispatch($objAnexo);
         }
     }
 }
