@@ -82,8 +82,8 @@ class AnexoService
         $objAnexo->no_anexo = $arrParams['anexo']->getClientOriginalName();
         $objAnexo->no_hash = $strFullPathFile;
         $objAnexo->no_url = asset(Storage::url($strFullPathFile));
-        $objAnexo->tp_anexo = Storage::mimeType($strFullPathFile);
-        $objAnexo->nu_tamanho = Storage::size($strFullPathFile);
+        $objAnexo->tp_anexo = Storage::disk($strDisk)->mimeType($strFullPathFile);
+        $objAnexo->nu_tamanho = Storage::disk($strDisk)->size($strFullPathFile);
         $objAnexo->dt_alteracao = new DateTime;
         $objAnexo->id_usuario = Auth::user()->getAuthIdentifier();
     }
