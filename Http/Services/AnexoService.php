@@ -72,9 +72,11 @@ class AnexoService
     private function popular(AnexoEntity $objAnexo, array $arrParams)
     {
         $objConfig = $this->configRepository->findBy(['ds_recurso' => $arrParams['ds_recurso']])->first();
-        $strPathFile = $objConfig->in_publico ? 'public/' : '';
-        $strPathFile .= $objConfig->id_config;
-        $strFullPathFile = Storage::putFile($strPathFile, $arrParams['anexo']);
+        $this->anexoValidate->validarConfiguracao($objConfig, $arrParams);
+
+        $strDisk = $objConfig->in_publico ? 'public' : 'local';
+        $strFullPathFile = Storage::disk($strDisk)->putFile($objConfig->id_config, $arrParams['anexo']);
+
         $objAnexo->id_config = $objConfig->id_config;
         $objAnexo->id_referencia = $arrParams['id_referencia'];
         $objAnexo->no_anexo = $arrParams['anexo']->getClientOriginalName();
