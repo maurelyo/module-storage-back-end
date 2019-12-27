@@ -2,12 +2,12 @@
 
 namespace App\Modules\Atlas\Http\Services;
 
-use App\Core\Console\Commands\ImportCSV;
 use App\Core\Exceptions\BusinessException;
 use App\Modules\Atlas\Domain\AnexoEntity;
 use App\Modules\Atlas\Domain\AnexoRepository;
 use App\Modules\Atlas\Domain\ConfigRepository;
 use App\Modules\Atlas\Validate\AnexoValidate;
+use App\Modules\Importacao\Console\Commands\ImportCSV;
 use App\Modules\Importacao\Jobs\ProcessarImportacao;
 use DateTime;
 use Exception;
@@ -125,7 +125,7 @@ class AnexoService
      */
     private function dispatchJobImportacao(AnexoEntity $objAnexo): void
     {
-        if ($objAnexo->id_config === ImportCSV::ID_CONFIG_PATH) {
+        if ($objAnexo->id_config === ImportCSV::ID_CONFIG_ATLAS) {
             ProcessarImportacao::dispatch($objAnexo);
         }
     }
