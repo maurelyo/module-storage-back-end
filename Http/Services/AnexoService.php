@@ -7,6 +7,8 @@ use App\Modules\Atlas\Domain\AnexoEntity;
 use App\Modules\Atlas\Domain\AnexoRepository;
 use App\Modules\Atlas\Domain\ConfigRepository;
 use App\Modules\Atlas\Validate\AnexoValidate;
+use App\Modules\Importacao\Console\Commands\ImportCSV;
+use App\Modules\Importacao\Jobs\ProcessarImportacao;
 use DateTime;
 use Exception;
 use Illuminate\Support\Facades\Auth;
@@ -61,6 +63,8 @@ class AnexoService
         $objAnexo = new AnexoEntity();
         $this->popular($objAnexo, $arrParams);
         $objAnexo->save();
+
+        $this->dispatchJobImportacao($objAnexo);
         return $objAnexo;
     }
 
@@ -113,5 +117,16 @@ class AnexoService
             throw new BusinessException(BusinessException::INVALID_ID, 'Anexo', 404);
         }
         return $objAnexo;
+    }
+
+    /**
+     * Realiza a carga
+     * @param AnexoEntity $objAnexo
+     */
+    private function dispatchJobImportacao(AnexoEntity $objAnexo): void
+    {
+        if ($objAnexo->id_config === ImportCSV::ID_CONFIG_ATLAS) {
+            ProcessarImportacao::dispatch($objAnexo);
+        }
     }
 }
